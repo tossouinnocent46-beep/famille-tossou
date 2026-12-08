@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Généalogie - TOSSOU FAMILY</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .genealogy-intro {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .tree-container {
+            overflow-x: auto;
+            padding: 25px 10px;
+            text-align: center;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .person {
+            min-width: 170px;
+            max-width: 220px;
+            padding: 18px;
+            background: white;
+            border: 2px solid #D4AF37;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(20,36,59,0.08);
+        }
+
+        .person h3 {
+            margin: 5px 0;
+        }
+
+        .person p {
+            color: #718096;
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .tree-connector {
+            color: #D4AF37;
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .branch-title {
+            background: #14243B;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px auto;
+            max-width: 350px;
+        }
+
+        .admin-notice {
+            background: #F8F1DC;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 4px solid #D4AF37;
+        }
+
+        @media(max-width: 600px) {
+            .person {
+                min-width: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="container">
+        <h1>✦ LA FAMILLE TOSSOU</h1>
+        <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+<nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="card genealogy-intro">
+        <h2>🌳 Notre arbre généalogique</h2>
+        <p>
+            Découvrons ensemble les origines, les générations
+            et les différentes branches de la famille TOSSOU.
+        </p>
+    </section>
+
+    <section class="card">
+
+        <h2>Les générations de la famille</h2>
+
+        <div class="tree-container">
+
+            <h3 class="branch-title">Génération fondatrice</h3>
+
+            <div class="tree-level">
+                <div class="person">
+                    <h3>Ancêtre fondateur</h3>
+                    <p>Identité à compléter</p>
+                    <p>Première génération</p>
+                </div>
+            </div>
+
+            <div class="tree-connector">↓</div>
+
+            <h3 class="branch-title">Deuxième génération</h3>
+
+            <div class="tree-level">
+                <div class="person">
+                    <h3>Descendant 1</h3>
+                    <p>Nom à compléter</p>
+                </div>
+
+                <div class="person">
+                    <h3>Descendant 2</h3>
+                    <p>Nom à compléter</p>
+                </div>
+            </div>
+
+            <div class="tree-connector">↓</div>
+
+            <h3 class="branch-title">Générations actuelles</h3>
+
+            <div class="tree-level">
+                <div class="person">
+                    <h3>Branche familiale A</h3>
+                    <p>Membres à renseigner</p>
+                </div>
+
+                <div class="person">
+                    <h3>Branche familiale B</h3>
+                    <p>Membres à renseigner</p>
+                </div>
+
+                <div class="person">
+                    <h3>Branche familiale C</h3>
+                    <p>Membres à renseigner</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Gestion de la généalogie</h2>
+
+        <div class="admin-notice">
+            <strong>Accès réservé aux administrateurs</strong>
+            <p>
+                Les administrateurs pourront ajouter des personnes,
+                modifier les informations et organiser les branches
+                familiales.
+            </p>
+        </div>
+
+        <p>
+            Tous les membres invités peuvent consulter l'arbre.
+            La modification sera réservée aux administrateurs.
+        </p>
+    </section>
+
+</main>
+
+<footer class="family-footer">
+    © TOSSOU FAMILY - Une famille, une histoire, un avenir.
+</footer>
+
+</body>
+</html>

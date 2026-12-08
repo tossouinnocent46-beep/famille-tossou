@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Famille TOSSOU — Inscription des membres</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <h1>✦ LA FAMILLE TOSSOU</h1>
+        <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+
+<nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+    </div>
+</header>
+
+  <main class="container">
+    <section class="card">
+      <span class="badge">Espace Membres</span>
+      <h2>Inscription des membres de la famille</h2>
+      <p class="desc">Enregistrez ici les membres de la famille TOSSOU (au pays et dans la diaspora) avant de suivre les cotisations.</p>
+
+      <form id="form-membre" class="form-grid">
+        <input type="text" id="membre-nom" placeholder="Nom et Prénoms (ex: Innocent TOSSOU)" required />
+        <input type="text" id="membre-localite" placeholder="Ville / Pays (ex: Cotonou, Godomey, Paris)" required />
+        <input type="text" id="membre-telephone" placeholder="Téléphone / Contact (optionnel)" />
+        <select id="membre-reseau" required>
+          <option value="">Réseau mobile principal...</option>
+          <option value="MTN">MTN</option>
+          <option value="MOOV">MOOV</option>
+          <option value="CELTIIS">CELTIIS</option>
+        </select>
+        <button type="submit" style="grid-column: 1 / -1;">Inscrire le membre</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Membres inscrits (<span id="nb-membres">0</span>)</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Membre</th>
+              <th>Localité / Pays</th>
+              <th>Réseau</th>
+              <th>Contact</th>
+            </tr>
+          </thead>
+          <tbody id="liste-membres"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="membres.js"></script>
+</body>
+</html>

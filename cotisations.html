@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Famille TOSSOU — Suivi des cotisations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="container">
+        <h1>✦ LA FAMILLE TOSSOU</h1>
+        <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+
+<nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+    </div>
+</header>
+  <main class="container">
+    <section class="card">
+      <span class="badge badge-urgent">Cotisation en cours</span>
+      <h2>Soutien familial — Réunion &amp; Entraide</h2>
+      <p class="desc">Cagnotte officielle de la famille TOSSOU. Plus besoin de copier-coller des listes sur WhatsApp : chaque contribution est enregistrée ici.</p>
+
+      <div class="stats">
+        <div class="stat-box">
+          <strong id="total-collecte">0 FCFA</strong>
+          <span>Total collecté</span>
+        </div>
+        <div class="stat-box">
+          <strong id="nb-contributeurs">0</strong>
+          <span>Contributeurs</span>
+        </div>
+      </div>
+
+      <form id="form-cotisation" class="form-grid">
+        <input type="text" id="nom" placeholder="Nom et Prénoms (ex: Innocent TOSSOU)" required />
+        <input type="text" id="ville" placeholder="Ville / Pays (ex: Cotonou, Godomey, Paris)" required />
+        <input type="number" id="montant" placeholder="Montant en FCFA (ex: 5000)" min="100" required />
+        <select id="moyen" required>
+          <option value="">Moyen de paiement...</option>
+          <option value="MTN">MTN</option>
+          <option value="MOOV">MOOV</option>
+          <option value="CELTIIS">CELTIIS</option>
+        </select>
+        <button type="submit" style="grid-column: 1 / -1;">Enregistrer ma cotisation</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Liste automatique des contributeurs</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Membre</th>
+              <th>Localité</th>
+              <th>Moyen</th>
+              <th>Montant</th>
+            </tr>
+          </thead>
+          <tbody id="liste-contributeurs"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

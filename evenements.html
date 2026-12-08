@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements - LA FAMILLE TOSSOU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <h1>✦ LA FAMILLE TOSSOU</h1>
+            <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+
+<nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>📅 Événements familiaux</h2>
+            <p class="desc">
+                Retrouvez les rencontres, cérémonies et grands moments
+                de la famille TOSSOU.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>➕ Ajouter un événement</h2>
+
+            <form id="formEvenement">
+                <div class="form-grid">
+                    <input type="text" id="titre"
+                        placeholder="Nom de l'événement" required>
+
+                    <select id="categorie" required>
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Réunion">Réunion familiale</option>
+                        <option value="Mariage">Mariage</option>
+                        <option value="Cérémonie">Cérémonie</option>
+                        <option value="Anniversaire">Anniversaire</option>
+                        <option value="Rencontre">Rencontre de la diaspora</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+
+                    <input type="date" id="date" required>
+
+                    <input type="text" id="lieu"
+                        placeholder="Lieu de l'événement" required>
+
+                    <textarea id="description"
+                        placeholder="Description de l'événement..."
+                        rows="4" required></textarea>
+
+                    <button type="submit">Enregistrer l'événement</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>📌 Calendrier familial</h2>
+            <div id="listeEvenements">
+                <p class="desc">Aucun événement enregistré pour le moment.</p>
+            </div>
+        </section>
+
+        <footer class="family-footer">
+            LA FAMILLE TOSSOU — Une famille, une histoire, un avenir.
+        </footer>
+    </main>
+
+    <script>
+    const formulaire = document.getElementById("formEvenement");
+    const liste = document.getElementById("listeEvenements");
+
+    let evenements = JSON.parse(
+        localStorage.getItem("evenementsTossou")
+    ) || [];
+
+    function afficherEvenements() {
+        liste.innerHTML = "";
+
+        if (evenements.length === 0) {
+            liste.innerHTML =
+                "<p class='desc'>Aucun événement enregistré pour le moment.</p>";
+            return;
+        }
+
+        evenements.sort((a, b) => a.date.localeCompare(b.date));
+
+        evenements.forEach(evenement => {
+            const carte = document.createElement("div");
+            carte.className = "dashboard-item";
+
+            const titre = document.createElement("h3");
+            titre.textContent = evenement.titre;
+
+            const categorie = document.createElement("span");
+            categorie.className = "badge";
+            categorie.textContent = evenement.categorie;
+
+            const date = document.createElement("p");
+            date.textContent = "📅 Date : " + evenement.date;
+
+            const lieu = document.createElement("p");
+            lieu.textContent = "📍 Lieu : " + evenement.lieu;
+
+            const description = document.createElement("p");
+            description.textContent = evenement.description;
+
+            carte.append(titre, categorie, date, lieu, description);
+            liste.appendChild(carte);
+        });
+    }
+
+    formulaire.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const evenement = {
+            titre: document.getElementById("titre").value.trim(),
+            categorie: document.getElementById("categorie").value,
+            date: document.getElementById("date").value,
+            lieu: document.getElementById("lieu").value.trim(),
+            description: document.getElementById("description").value.trim()
+        };
+
+        evenements.push(evenement);
+
+        localStorage.setItem(
+            "evenementsTossou",
+            JSON.stringify(evenements)
+        );
+
+        formulaire.reset();
+        afficherEvenements();
+    });
+
+    afficherEvenements();
+    </script>
+</body>
+</html>

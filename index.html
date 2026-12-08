@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA FAMILLE TOSSOU | Notre histoire, notre avenir</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            background: linear-gradient(145deg, #0f1c2e 0%, #14243B 55%, #223f66 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 75px 30px;
+            border-radius: 18px;
+            margin-top: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 16px 36px rgba(15, 28, 46, 0.22);
+        }
+
+        .hero .welcome {
+            color: #D4AF37;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0 0 10px;
+        }
+
+        .hero h1 {
+            color: #D4AF37;
+            font-size: clamp(2rem, 4.5vw, 2.85rem);
+            letter-spacing: 2px;
+            margin: 0 0 10px;
+            line-height: 1.15;
+        }
+
+        .hero h3 {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            margin: 0 auto 30px;
+        }
+
+        .hero h2 {
+            color: #D4AF37;
+            font-size: 1.35rem;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            max-width: 660px;
+            margin: 0 auto 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.93);
+            font-size: 1rem;
+        }
+
+        .home-button {
+            display: inline-block;
+            background: #D4AF37;
+            color: #14243B;
+            padding: 15px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .home-button:hover {
+            background: #e3be46;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+        }
+
+        .presentation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin: 28px 0;
+        }
+
+        .presentation .card,
+        main.container > section.card {
+            border-radius: 14px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .presentation .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .presentation h2,
+        main.container > section.card h2 {
+            color: #14243B;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .presentation p,
+        main.container > section.card p {
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .home-footer {
+            background: #14243B;
+            color: #ffffff;
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 14px;
+            margin-top: 28px;
+            border-top: 3px solid #D4AF37;
+        }
+
+        .home-footer h3 {
+            color: #D4AF37;
+            margin: 0 0 6px;
+            letter-spacing: 1.5px;
+        }
+
+        .home-footer p {
+            margin: 4px 0;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.92rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="welcome">BIENVENUE CHEZ NOUS</p>
+
+        <h1>LA FAMILLE TOSSOU</h1>
+
+        <h3>UNE FAMILLE • UNE HISTOIRE • UN AVENIR</h3>
+
+        <h2>🌳 Nos racines</h2>
+        <p>
+            <strong>MAMATCHOKÉ</strong>, notre village d'origine. Situé dans l'arrondissement de Gouka,
+            commune de Bantè, département des Collines, au Bénin, MAMATCHOKÉ est le berceau
+            de la famille TOSSOU.
+        </p>
+        <p>
+            C'est de cette terre que vient une histoire familiale qui se poursuit à travers les générations
+            et au-delà des frontières. Où que nous soyons, nous gardons nos racines
+            vivantes et notre identité familiale.
+        </p>
+
+        <a href="dashboard.html" class="home-button">
+            Accéder à l'espace familial →
+        </a>
+    </section>
+
+    <section class="presentation">
+
+        <div class="card">
+            <h2>📖 Notre histoire</h2>
+            <p>
+                Chaque génération apporte sa contribution
+                à notre histoire. Nos souvenirs, nos parcours
+                et nos expériences constituent un héritage
+                que nous voulons préserver.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>🤝 Notre vision</h2>
+            <p>
+                Renforcer les liens entre les membres,
+                rapprocher les générations et construire
+                une famille solidaire, organisée et tournée
+                vers l'avenir.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>❤️ Nos valeurs</h2>
+            <p>
+                Unité, solidarité, respect, entraide et partage.
+                Ce sont les valeurs qui doivent guider
+                nos relations et nos actions.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="card">
+        <h2>🌍 Notre famille, partout dans le monde</h2>
+        <p>
+            Que nous soyons au Bénin ou ailleurs dans le monde,
+            nous appartenons à une même famille.
+            Cet espace numérique est un moyen de rester connectés,
+            de partager nos nouvelles et de préserver notre patrimoine.
+        </p>
+    </section>
+
+    <footer class="home-footer">
+        <h3>LA FAMILLE TOSSOU</h3>
+        <p>Une famille • Une histoire • Un avenir</p>
+        <p>© 2026 — Notre héritage, notre fierté.</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

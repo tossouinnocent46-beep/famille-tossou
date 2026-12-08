@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - TOSSOU FAMILY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="container">
+        <h1>✦ LA FAMILLE TOSSOU</h1>
+        <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+        <nav class="main-nav">
+            <a href="index.html">Accueil</a>
+            <a href="dashboard.html" class="active">Tableau de bord</a>
+            <a href="membres.html">Membres</a>
+            <a href="cotisations.html">Cotisations</a>
+            <a href="actualites.html">Actualités</a>
+            <a href="genealogie.html">Généalogie</a>
+            <a href="evenements.html">Événements</a>
+            <a href="opportunites.html">Opportunités</a>
+            <a href="souvenirs.html">Souvenirs</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="card">
+        <span class="badge badge-urgent">ESPACE FAMILIAL PRIVÉ</span>
+        <h2>Bienvenue dans l'espace familial TOSSOU !</h2>
+        <p class="desc">
+            Heureux de vous retrouver dans votre famille.
+            Restons unis, où que nous soyons.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Vue générale de la famille</h2>
+
+        <div class="dashboard-stats">
+
+            <div class="stat-card">
+                <span>👨‍👩‍👧‍👦</span>
+                <strong id="dash-membres">0</strong>
+                <p>Membres inscrits</p>
+            </div>
+
+            <div class="stat-card">
+                <span>💰</span>
+                <strong id="dash-cotisations">0 FCFA</strong>
+                <p>Cotisations collectées</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📅</span>
+                <strong>0</strong>
+                <p>Réunions à venir</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📰</span>
+                <strong>5</strong>
+                <p>Nouvelles publications</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>📢 Actualités familiales</h2>
+        <p class="desc">Les dernières nouvelles de notre famille.</p>
+
+        <div class="dashboard-item">
+            <strong>Bienvenue dans LA FAMILLE TOSSOU</strong>
+            <p>Notre nouvel espace numérique familial prend vie !</p>
+        </div>
+
+        <div class="dashboard-item">
+            <strong>Informations familiales</strong>
+            <p>Retrouvez ici les annonces importantes de la famille.</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>💰 Cotisations en cours</h2>
+        <p class="desc">Suivez les contributions et les événements solidaires.</p>
+
+        <div class="dashboard-item">
+            <strong>Aucune cotisation affichée pour le moment.</strong>
+            <p>Les prochaines cotisations apparaîtront ici.</p>
+        </div>
+
+        <a href="cotisations.html" class="dashboard-link">
+            Consulter les cotisations →
+        </a>
+    </section>
+
+    <section class="card">
+        <h2>📅 Prochains événements</h2>
+        <p class="desc">Les moments importants de notre famille.</p>
+
+        <div class="dashboard-item">
+            Aucune réunion programmée pour le moment.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>💼 Opportunités</h2>
+        <p class="desc">Emplois, stages, formations et bourses.</p>
+
+        <div class="dashboard-item">
+            Les nouvelles opportunités seront publiées ici.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🌳 Notre arbre généalogique</h2>
+        <p class="desc">
+            Découvrons nos origines, nos branches et les générations
+            qui constituent la famille TOSSOU.
+        </p>
+
+        <div class="dashboard-item">
+            <strong>Notre histoire commence ici.</strong>
+            <p>
+                Nous construirons progressivement l'arbre
+                généalogique de notre famille.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer class="family-footer">
+    <p>© 2026 TOSSOU FAMILY</p>
+    <p>Une famille, une histoire, un avenir.</p>
+</footer>
+
+<script>
+const membresData = JSON.parse(localStorage.getItem("tossou_membres") || "[]");
+const cotisationsData = JSON.parse(localStorage.getItem("tossou_cotisations") || "[]");
+
+const dashMembresEl = document.getElementById("dash-membres");
+const dashCotisationsEl = document.getElementById("dash-cotisations");
+
+if (dashMembresEl) {
+    dashMembresEl.textContent = membresData.length;
+}
+
+if (dashCotisationsEl) {
+    const totalCotisations = cotisationsData.reduce((somme, item) => {
+        return somme + (Number(item.montant) || 0);
+    }, 0);
+    dashCotisationsEl.textContent = totalCotisations.toLocaleString("fr-FR") + " FCFA";
+}
+</script>
+
+</body>
+</html>

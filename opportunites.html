@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunités - LA FAMILLE TOSSOU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="container">
+
+        <h1>✦ LA FAMILLE TOSSOU</h1>
+        <p class="subtitle">
+            UNE FAMILLE • UNE HISTOIRE • UN AVENIR
+        </p>
+
+ <nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="card">
+        <h2>🌟 Opportunités pour la famille</h2>
+        <p class="desc">
+            Partageons les opportunités professionnelles et académiques
+            pour aider chaque membre à progresser.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>➕ Ajouter une opportunité</h2>
+
+        <form id="formOpportunite">
+            <div class="form-grid">
+
+                <input type="text" id="titre"
+                    placeholder="Titre de l'opportunité" required>
+
+                <select id="categorie" required>
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Emploi">Emploi</option>
+                    <option value="Stage">Stage</option>
+                    <option value="Bourse">Bourse d'études</option>
+                    <option value="Formation">Formation</option>
+                    <option value="Autre">Autre</option>
+                </select>
+
+                <input type="text" id="organisme"
+                    placeholder="Entreprise ou organisme">
+
+                <input type="text" id="lieu"
+                    placeholder="Lieu ou pays">
+
+                <input type="url" id="lien"
+                    placeholder="Lien de candidature (facultatif)">
+
+                <textarea id="description"
+                    placeholder="Description de l'opportunité..."
+                    rows="5" required></textarea>
+
+                <button type="submit">Publier l'opportunité</button>
+
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>📌 Opportunités disponibles</h2>
+        <div id="listeOpportunites">
+            <p class="desc">Aucune opportunité publiée pour le moment.</p>
+        </div>
+    </section>
+
+    <footer class="family-footer">
+        LA FAMILLE TOSSOU — Une famille, une histoire, un avenir.
+    </footer>
+<main>
+
+</div>
+
+<script>
+const formulaire = document.getElementById("formOpportunite");
+const liste = document.getElementById("listeOpportunites");
+
+let opportunites = JSON.parse(
+    localStorage.getItem("opportunitesTossou")
+) || [];
+
+function afficherOpportunites() {
+    liste.innerHTML = "";
+
+    if (opportunites.length === 0) {
+        liste.innerHTML =
+            "<p class='desc'>Aucune opportunité publiée pour le moment.</p>";
+        return;
+    }
+
+    opportunites.forEach(opportunite => {
+        const carte = document.createElement("div");
+        carte.className = "dashboard-item";
+
+        const titre = document.createElement("h3");
+        titre.textContent = opportunite.titre;
+
+        const categorie = document.createElement("span");
+        categorie.className = "badge";
+        categorie.textContent = opportunite.categorie;
+
+        const organisme = document.createElement("p");
+        organisme.textContent = "Organisme : " + (opportunite.organisme || "Non précisé");
+
+        const lieu = document.createElement("p");
+        lieu.textContent = "Lieu : " + (opportunite.lieu || "Non précisé");
+
+        const description = document.createElement("p");
+        description.textContent = opportunite.description;
+
+        carte.append(titre, categorie, organisme, lieu, description);
+
+        if (opportunite.lien) {
+            const lien = document.createElement("a");
+            lien.href = opportunite.lien;
+            lien.textContent = "Voir l'offre / Postuler";
+            lien.target = "_blank";
+            lien.rel = "noopener noreferrer";
+            carte.appendChild(lien);
+        }
+
+        liste.appendChild(carte);
+    });
+}
+
+formulaire.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const opportunite = {
+        titre: document.getElementById("titre").value.trim(),
+        categorie: document.getElementById("categorie").value,
+        organisme: document.getElementById("organisme").value.trim(),
+        lieu: document.getElementById("lieu").value.trim(),
+        lien: document.getElementById("lien").value.trim(),
+        description: document.getElementById("description").value.trim()
+    };
+
+    opportunites.unshift(opportunite);
+
+    localStorage.setItem(
+        "opportunitesTossou",
+        JSON.stringify(opportunites)
+    );
+
+    formulaire.reset();
+    afficherOpportunites();
+});
+
+afficherOpportunites();
+</script>
+
+</body>
+</html>

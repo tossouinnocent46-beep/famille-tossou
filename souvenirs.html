@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souvenirs - LA FAMILLE TOSSOU</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .souvenir-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .souvenir-form input,
+        .souvenir-form select,
+        .souvenir-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .souvenir-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .souvenir-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .souvenir-info {
+            padding: 15px;
+        }
+
+        .souvenir-info h3 {
+            color: #14243B;
+        }
+
+        .souvenir-info p {
+            color: #718096;
+            overflow-wrap: anywhere;
+        }
+
+        .souvenir-info button {
+            background: #14243B;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .souvenir-info button:hover {
+            background: #A32626;
+            color: white;
+        }
+
+        .empty-gallery {
+            color: #718096;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="container">
+            <h1>✦ LA FAMILLE TOSSOU</h1>
+            <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+
+<nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>📸 Nos souvenirs familiaux</h2>
+            <p class="desc">
+                Chaque photo raconte une histoire.
+                Conservons ensemble les plus beaux moments
+                de la famille TOSSOU.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>➕ Ajouter un souvenir</h2>
+
+            <form id="formSouvenir" class="souvenir-form">
+
+                <input type="text" id="titre"
+                    placeholder="Titre du souvenir" required>
+
+                <select id="categorie" required>
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Réunion familiale">Réunion familiale</option>
+                    <option value="Cérémonie">Cérémonie</option>
+                    <option value="Mariage">Mariage</option>
+                    <option value="Ancienne photo">Ancienne photo</option>
+                    <option value="Autre">Autre</option>
+                </select>
+
+                <input type="date" id="date">
+
+                <input type="file" id="photo"
+                    accept="image/*" required>
+
+                <textarea id="description"
+                    placeholder="Raconte-nous l'histoire de ce souvenir..."
+                    rows="4"></textarea>
+
+                <button type="submit">Ajouter à la galerie</button>
+
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>🖼️ Galerie familiale</h2>
+
+            <div id="galerie" class="gallery">
+                <p class="empty-gallery">
+                    Aucun souvenir enregistré pour le moment.
+                </p>
+            </div>
+        </section>
+
+        <footer class="family-footer">
+            LA FAMILLE TOSSOU — Une famille, une histoire, un avenir.
+        </footer>
+
+    </main>
+
+<script>
+const formulaire = document.getElementById("formSouvenir");
+const galerie = document.getElementById("galerie");
+
+let souvenirs = JSON.parse(
+    localStorage.getItem("souvenirsTossou")
+) || [];
+
+function supprimerSouvenir(index) {
+    const confirmation = confirm("Voulez-vous vraiment supprimer ce souvenir ?");
+    if (!confirmation) {
+        return;
+    }
+
+    souvenirs.splice(index, 1);
+    localStorage.setItem("souvenirsTossou", JSON.stringify(souvenirs));
+    afficherSouvenirs();
+}
+
+function afficherSouvenirs() {
+    galerie.innerHTML = "";
+
+    if (souvenirs.length === 0) {
+        galerie.innerHTML =
+            "<p class='empty-gallery'>Aucun souvenir enregistré pour le moment.</p>";
+        return;
+    }
+
+    souvenirs.forEach((souvenir, index) => {
+        const carte = document.createElement("div");
+        carte.className = "souvenir-card";
+
+        const image = document.createElement("img");
+        image.src = souvenir.photo;
+        image.alt = souvenir.titre;
+
+        const infos = document.createElement("div");
+        infos.className = "souvenir-info";
+
+        const titre = document.createElement("h3");
+        titre.textContent = souvenir.titre;
+
+        const categorie = document.createElement("span");
+        categorie.className = "badge";
+        categorie.textContent = souvenir.categorie;
+
+        const date = document.createElement("p");
+        date.textContent = souvenir.date || "Date non précisée";
+
+        const description = document.createElement("p");
+        description.textContent = souvenir.description || "";
+
+        const boutonSupprimer = document.createElement("button");
+        boutonSupprimer.type = "button";
+        boutonSupprimer.textContent = "Supprimer";
+        boutonSupprimer.addEventListener("click", function() {
+            supprimerSouvenir(index);
+        });
+
+        infos.append(titre, categorie, date, description, boutonSupprimer);
+        carte.append(image, infos);
+        galerie.appendChild(carte);
+    });
+}
+
+formulaire.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const fichier = document.getElementById("photo").files[0];
+
+    if (!fichier) {
+        alert("Choisis une photo.");
+        return;
+    }
+
+    if (!fichier.type.startsWith("image/")) {
+        alert("Choisis un fichier image valide.");
+        return;
+    }
+
+    if (fichier.size > 1024 * 1024) {
+        alert("La photo est trop lourde. Choisis une image de moins de 1 Mo.");
+        return;
+    }
+
+    const lecteur = new FileReader();
+
+    lecteur.onload = function() {
+        const souvenir = {
+            titre: document.getElementById("titre").value.trim(),
+            categorie: document.getElementById("categorie").value,
+            date: document.getElementById("date").value,
+            description: document.getElementById("description").value.trim(),
+            photo: lecteur.result
+        };
+
+        souvenirs.unshift(souvenir);
+
+        try {
+            localStorage.setItem(
+                "souvenirsTossou",
+                JSON.stringify(souvenirs)
+            );
+        } catch (erreur) {
+            souvenirs.shift();
+            alert("Espace de stockage insuffisant. Essaie avec une photo plus légère.");
+            return;
+        }
+
+        formulaire.reset();
+        afficherSouvenirs();
+    };
+
+    lecteur.readAsDataURL(fichier);
+});
+
+afficherSouvenirs();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités - LA FAMILLE TOSSOU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="container">
+        <h1>✦ LA FAMILLE TOSSOU</h1>
+        <p class="subtitle">UNE FAMILLE • UNE HISTOIRE • UN AVENIR</p>
+<nav class="main-nav">
+    <a href="index.html">Accueil</a>
+    <a href="dashboard.html">Tableau de bord</a>
+    <a href="membres.html">Membres</a>
+    <a href="cotisations.html">Cotisations</a>
+    <a href="actualites.html">Actualités</a>
+    <a href="genealogie.html">Généalogie</a>
+    <a href="evenements.html">Événements</a>
+    <a href="opportunites.html">Opportunités</a>
+    <a href="souvenirs.html">Souvenirs</a>
+</nav>
+    </div>
+</header>
+<main class="container">
+
+    <section class="card">
+        <h2>📰 Actualités familiales</h2>
+        <p class="desc">
+            Retrouvez ici les nouvelles, annonces et souvenirs
+            de toute la famille TOSSOU.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>📢 Publier une actualité</h2>
+
+        <form id="formActualite">
+            <div class="form-grid">
+                <input type="text" id="titre"
+                    placeholder="Titre de l'actualité" required>
+
+                <select id="categorie" required>
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Annonce">Annonce familiale</option>
+                    <option value="Événement">Événement</option>
+                    <option value="Souvenir">Souvenir</option>
+                    <option value="Opportunité">Opportunité</option>
+                </select>
+
+                <textarea id="contenu"
+                    placeholder="Écris ton message ici..."
+                    rows="5" required></textarea>
+
+                <button type="submit">Publier</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>📚 Les publications</h2>
+        <div id="listeActualites">
+            <p class="desc">Aucune actualité publiée pour le moment.</p>
+        </div>
+    </section>
+
+    <footer class="family-footer">
+        LA FAMILLE TOSSOU — Une famille, une histoire, un avenir.
+    </footer>
+
+</div>
+
+<script>
+const formulaire = document.getElementById("formActualite");
+const liste = document.getElementById("listeActualites");
+
+let actualites = JSON.parse(localStorage.getItem("actualitesTossou")) || [];
+
+function afficherActualites() {
+    liste.innerHTML = "";
+
+    if (actualites.length === 0) {
+        liste.innerHTML = "<p class='desc'>Aucune actualité publiée pour le moment.</p>";
+        return;
+    }
+
+    actualites.forEach((actualite, index) => {
+        const publication = document.createElement("div");
+        publication.className = "dashboard-item";
+
+        const titre = document.createElement("h3");
+        titre.textContent = actualite.titre;
+
+        const categorie = document.createElement("span");
+        categorie.className = "badge";
+        categorie.textContent = actualite.categorie;
+
+        const contenu = document.createElement("p");
+        contenu.textContent = actualite.contenu;
+
+        const date = document.createElement("small");
+        date.textContent = actualite.date;
+
+        publication.append(titre, categorie, contenu, date);
+        liste.appendChild(publication);
+    });
+}
+
+formulaire.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const titre = document.getElementById("titre").value.trim();
+    const categorie = document.getElementById("categorie").value;
+    const contenu = document.getElementById("contenu").value.trim();
+
+    if (!titre || !categorie || !contenu) return;
+
+    actualites.unshift({
+        titre: titre,
+        categorie: categorie,
+        contenu: contenu,
+        date: new Date().toLocaleString("fr-FR")
+    });
+
+    localStorage.setItem("actualitesTossou", JSON.stringify(actualites));
+
+    formulaire.reset();
+    afficherActualites();
+});
+
+afficherActualites();
+</script>
+
+</body>
+</html>
